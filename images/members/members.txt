@@ -1,5 +1,9 @@
 # Rwafem members shown on the About page.
-# One line per member:   number = Full name | role or organisation (optional)
-# Photo: put it in this folder named with the same number, e.g. 01.jpg
-# Only add members who agreed to be shown. Lines starting with # are ignored.
-# 01 = Example Name | Membership and Wellness working group
+# One line per member:   number = Full name | one line about them
+# Photo: same number in this folder, e.g. 01.jpg. Only add members who agreed to be shown.
+01 = Berabose | Founder of The Circle Kigali and LUNA Health; decolonial feminist and wellness practitioner
+02 = Elisabeth Jeannette Turner | Educator and policy analyst
+03 = Laura Uwizihiwe | Professor and gender expert
+04 = Odette Batamuliza | Journalist
+05 = Peace Hillary Tumwesige | Founder of Global Family Media, journalist
+06 = Yvonne Musabyimana | Founder and Executive Director, Thrive for Inclusion
