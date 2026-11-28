@@ -280,7 +280,7 @@ f'''
 
 # ------------------------------------------------------------------ ABOUT
 page("about.html", "About & Charter — Rwafem",
- "Who Rwafem is, our herstory, how we organise and the feminist principles we stand by.",
+ "Who Rwafem is, our vision, mission and the feminist principles we stand by.",
 f'''
 {page_hero("About &amp; charter", "Rooted in Rwanda. Organised together.",
   "Rwafem is an informal, diverse and intersectional collective of feminists in Rwanda, working together for equality and justice in all its forms, for all women and girls in all their diversity.")}
