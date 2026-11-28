@@ -1,4 +1,2 @@
-# Captions for gallery photos (optional). One line per photo: number = caption
-01 = Women dancing together
-02 = Sisterhood
-03 = We refuse silence
+# Optional captions: number = caption, e.g.
+# 05 = Ntibisanzwe community dialogue
