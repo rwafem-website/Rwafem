@@ -19,3 +19,9 @@ Static site: plain HTML, CSS and JavaScript. No build step, no database.
 
 ## Hosting
 Upload the whole folder to any static host: Netlify (drag and drop the folder), GitHub Pages, Firebase Hosting, or a cPanel host's public_html. Then point the domain (e.g. rwafem.org) to it.
+
+## Members (About page)
+Edit `images/members/members.txt`: one line per member, like `01 = Full Name | Role`. Put each photo in `images/members/` named with the same number (01.jpg). No photo yet? Their initials show on a colour circle. Only add members who agreed to be shown.
+
+## Partner logos (About page)
+Upload logos to `images/partners/` with these exact names (PNG, ideally with a transparent or white background): afro-ark.png, giz.png, bold-women-rwanda.png, kvinna-till-kvinna.png, new-times.png, spectra.png. Until a logo is there, the partner's name shows instead.

@@ -376,16 +376,27 @@ f'''
   </div>
 </section>
 
-<section class="section section--black">
+<section class="section" id="members">
+  <div class="container">
+    <span class="eyebrow">Our members</span>
+    <h2>The feminists who make Rwafem.</h2>
+    <div class="members" id="members-grid"></div>
+    <p class="gallery-empty" id="members-empty">Member profiles are coming soon.</p>
+  </div>
+</section>
+<script src="js/members.js"></script>
+
+<section class="section section--black" id="partners">
   <div class="container">
     <span class="eyebrow">Partners</span>
     <h2>We work alongside</h2>
-    <div class="grid grid-3" style="margin-top:2rem">
-      <div class="card card--green"><h3>Afro Ark</h3><p>Our host: logistical and fiscal sponsorship</p></div>
-      <div class="card card--yellow"><h3>GIZ</h3><p>Funds Turi Kumwe</p></div>
-      <div class="card card--purple"><h3>Bold Women Rwanda</h3><p>Supported the network's revival in 2024</p></div>
-      <div class="card card--red"><h3>SPECTRA</h3><p>Supported our first mobilisation in 2020</p></div>
-      <div class="card card--black" style="border-color:#333"><h3>The New Times</h3><p>Media partner for 24 impact stories in 2023</p></div>
+    <div class="logo-grid">
+      <div class="logo-tile logo-tile--green"><img src="images/partners/afro-ark.png" alt="Afro Ark" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Afro Ark</span></div>
+      <div class="logo-tile logo-tile--yellow"><img src="images/partners/giz.png" alt="GIZ" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>GIZ</span></div>
+      <div class="logo-tile logo-tile--purple"><img src="images/partners/bold-women-rwanda.png" alt="Bold Women Rwanda" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Bold Women Rwanda</span></div>
+      <div class="logo-tile logo-tile--red"><img src="images/partners/kvinna-till-kvinna.png" alt="Kvinna till Kvinna" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Kvinna till Kvinna</span></div>
+      <div class="logo-tile logo-tile--yellow"><img src="images/partners/new-times.png" alt="The New Times" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>The New Times</span></div>
+      <div class="logo-tile logo-tile--green"><img src="images/partners/spectra.png" alt="SPECTRA" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>SPECTRA</span></div>
     </div>
   </div>
 </section>
