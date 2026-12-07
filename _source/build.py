@@ -3,7 +3,7 @@ Output is plain HTML in ../rwafem-site — no build step needed to host it."""
 import pathlib
 
 OUT = pathlib.Path("/home/claude/rwafem-site")
-NAV = [("index.html", "Home"), ("about.html", "About"), ("programs.html", "Programs"), ("resources.html", "Resources"), ("gallery.html", "Gallery")]
+NAV = [("index.html", "Home"), ("about.html", "About"), ("programs.html", "Interventions"), ("resources.html", "Resources"), ("gallery.html", "Gallery")]
 EMAIL = "rwandafem@gmail.com"
 IG = "https://www.instagram.com/rwandafeminists/"
 X = "https://x.com/RwandaFeminist"
@@ -63,7 +63,7 @@ FOOTER = f'''<footer class="site-footer">
         <h4>Explore</h4>
         <ul>
           <li><a href="about.html">About &amp; charter</a></li>
-          <li><a href="programs.html">Programs &amp; campaigns</a></li>
+          <li><a href="programs.html">Interventions &amp; campaigns</a></li>
           <li><a href="resources.html">Resources</a></li>
           <li><a href="join.html">Join &amp; contact</a></li>
         </ul>
@@ -171,7 +171,7 @@ f'''
     </div>
     <div>
       <p class="lead" style="max-width:none;color:var(--black)">Rwafem is an informal, diverse and intersectional collective of feminists in Rwanda, working together for equality and justice in all its forms, for all women and girls in all their diversity.</p>
-      <p>Since 2020 we have organised as a network of individual feminists and organisations, using human rights-based and gender-transformative approaches. We are not neutral, and we are not here to be decorative.</p>
+      <p>Since 2020 we have organised as a network of feminists, using human rights-based and gender-transformative approaches. We are not neutral, and we are not here to be decorative.</p>
       <a class="more" href="about.html" style="font-weight:600">Read our story and charter &rarr;</a>
     </div>
   </div>
@@ -193,7 +193,7 @@ f'''
 <section class="section">
   <div class="container">
     <span class="eyebrow">What we do</span>
-    <h2>Programs &amp; campaigns</h2>
+    <h2>Interventions &amp; campaigns</h2>
     <div class="grid grid-3" style="margin-top:2.5rem">
       <article class="card card--purple">
         <span class="tag tag--green">Collective care</span>
@@ -210,7 +210,7 @@ f'''
       <article class="card card--green">
         <span class="tag">Funded by GIZ</span>
         <h3>Turi Kumwe</h3>
-        <p>"We are together." Our project with GIZ: the Ntibisanzwe campaign against GBV, a policy review on the ILO and GBV law, and healing spaces.</p>
+        <p>"We are together." Our project with GIZ: the Ntibisanzwe campaign against GBV, policy work on ILO Convention 190 and the GBV law, and healing spaces.</p>
         <a class="more" href="programs.html#turi-kumwe">Learn more &rarr;</a>
       </article>
     </div>
@@ -236,7 +236,7 @@ f'''
     <h2 style="max-width:18ch">Feminists organising across Rwanda</h2>
     <div class="stats" style="margin-top:2.5rem">
       <div class="stat"><b>43</b><span>members</span></div>
-      <div class="stat"><b>16</b><span>member organisations</span></div>
+      <div class="stat"><b>12</b><span>feminist principles</span></div>
       <div class="stat"><b>2020</b><span>organising since</span></div>
       <div class="stat"><b>5</b><span>provinces reached</span></div>
     </div>
@@ -252,7 +252,7 @@ f'''
     </div>
     <div>
       <div class="resource" style="grid-template-columns:1fr;border-top:2px solid var(--black)">
-        <div><span class="tag tag--purple">Policy</span><h3>Policy review and draft: the ILO and Rwanda's GBV law</h3><p>Our review and proposals from the Turi Kumwe project, funded by GIZ.</p></div>
+        <div><span class="tag tag--purple">Policy</span><h3>Reforming Rwanda's GBV law: our position paper</h3><p>Plus policy briefs on ILO Convention 190 and GBV reintegration guidelines, from the Turi Kumwe project, funded by GIZ.</p></div>
       </div>
       <div class="resource" style="grid-template-columns:1fr">
         <div><span class="tag tag--red">Research</span><h3>GBV response and the wellbeing of feminist activists</h3><p>Findings from Rwafem facilitation groups on the mental health cost of this work.</p></div>
@@ -283,7 +283,7 @@ f'''
     <div>
       <span class="eyebrow">Who we are</span>
       <h2>A collective, not a project.</h2>
-      <p>We use human rights-based and gender-transformative approaches, at every level. Our members are individual feminists and organisations and enterprises.</p>
+      <p>We use human rights-based and gender-transformative approaches, at every level. Our members are feminists who organise across Rwanda.</p>
       <p>We are hosted by Afro Ark, an NGO that gives us logistical and fiscal sponsorship.</p>
     </div>
     {img("3-sisters.jpg", "Three women with their arms around each other, laughing", "Since 2024, sisterhood is our culture.")}
@@ -320,6 +320,9 @@ f'''
       <span class="eyebrow">Our charter</span>
       <h2>12 principles we organise by</h2>
       <p class="lead">Rooted in the Charter of Feminist Principles for African Feminists. Every member signs them.</p>
+      <p>Read the full African Feminist Charter:</p>
+      <div class="btn-row" style="margin-top:.5rem"><a class="btn btn--primary" href="files/African-Feminist-Charter-Kinyarwanda.pdf">Kinyarwanda</a><a class="btn btn--ghost" href="files/African-Feminist-Charter-English.pdf">English</a><a class="btn btn--ghost" href="files/African-Feminist-Charter-French.pdf">Français</a></div>
+      <p style="font-size:.9rem;margin-top:1rem">Also in Portuguese, Arabic, Kiswahili and Wolof from <a href="https://awdf.org/?p=7791" target="_blank" rel="noopener">AWDF</a>.</p>
     </div>
     <ul class="voice">
       <li><b>01</b><span><strong>Women's human rights.</strong> We uphold the universal, indivisible and inalienable human rights of all women and girls.</span></li>
@@ -344,6 +347,7 @@ f'''
     <h2>The feminists who make Rwafem.</h2>
     <div class="members" id="members-grid"></div>
     <p class="gallery-empty" id="members-empty">Member profiles are coming soon.</p>
+    <p style="margin-top:2rem;font-size:.92rem;color:var(--grey)">Every member shown here chose to appear. Members who prefer not to be shown are no less part of Rwafem. To change or remove a profile, write to <a href="mailto:membershiprwafem@gmail.com">membershiprwafem@gmail.com</a>.</p>
   </div>
 </section>
 <script src="js/members.js"></script>
@@ -372,23 +376,23 @@ def program(id_, tag, tagcls, cardcls, title, body, points):
   <ul style="padding-left:1.2rem;margin:0">{lis}</ul>
 </article>'''
 
-page("programs.html", "Programs & Campaigns — Rwafem",
+page("programs.html", "Interventions & Campaigns — Rwafem",
  "Healing spaces, Feminist Policy Talks, Turi Kumwe and Rwafem's campaigns for women's liberation in Rwanda.",
 f'''
-{page_hero("Programs &amp; campaigns", "Where care, voice and action meet.",
-  "Our programs are built with and for members, so the movement stays strong, informed and well.")}
+{page_hero("Interventions &amp; campaigns", "Where care, voice and action meet.",
+  "What we do is shaped with and by our members, so the movement stays strong, informed and well.")}
 
 <section class="section">
   <div class="container grid grid-2">
     {program("healing", "Collective care", "tag--green", "card--purple", "Quarterly Healing Spaces",
-      "Members and beneficiaries gather in structured, trauma-informed spaces built on feminist principles. We rest, reflect and restore together, because burnout is not the price of activism. Run under Turi Kumwe, funded by GIZ.",
-      ["Confidential and consent-based", "Referral pathways to further support", "For members and beneficiaries"])}
+      "Members and the women we organise with gather in structured, trauma-informed spaces built on feminist principles. We rest, reflect and restore together, because burnout is not the price of activism. Run under Turi Kumwe, funded by GIZ.",
+      ["Confidential and consent-based", "Referral pathways to further support", "For members and the communities we work with"])}
     {program("policy-talks", "Advocacy", "", "card--yellow", "Feminist Policy Talks 2026",
       "Public dialogues that bring feminist analysis to Rwanda's policy agenda, connecting activists, policymakers, researchers and young people.",
       ["Dates announced on our socials", "Summaries shared in Resources", "Open to members and allies"])}
     {program("research", "Knowledge", "tag--red", "", "Activist Wellbeing Research",
       "Through member facilitation groups, we document how responding to gender-based violence affects the mental health and wellbeing of feminist activists, and what support we need.",
-      ["Participatory, member-led process", "Findings shape our care programs", "Read the paper in Resources"])}
+      ["Participatory, member-led process", "Findings shape how we care for each other", "Read the paper in Resources"])}
   </div>
 </section>
 
@@ -401,8 +405,8 @@ f'''
       <p class="lead">Turi Kumwe is our project with our partner GIZ. Through it, we fight gender-based violence on three fronts.</p>
       <div class="grid" style="margin-top:1.5rem">
         <div class="card card--red"><h3>Ntibisanzwe</h3><p>Our campaign against GBV: violence against women must never be treated as ordinary.</p></div>
-        <div class="card card--yellow"><h3>Policy review and draft</h3><p>We reviewed International Labour Organization (ILO) standards and Rwanda's GBV law, and drafted proposals. <a href="resources.html" style="color:var(--black);font-weight:600">Download it in Resources</a>.</p></div>
-        <div class="card card--purple"><h3>Healing spaces</h3><p>Collective care for members and beneficiaries. <a href="#healing" style="color:var(--white);font-weight:600">See above</a>.</p></div>
+        <div class="card card--yellow"><h3>Policy papers</h3><p>We wrote a position paper on reforming Rwanda's GBV law, and policy briefs on ILO Convention 190 and the GBV reintegration guidelines. <a href="resources.html" style="color:var(--black);font-weight:600">Download them in Resources</a>.</p></div>
+        <div class="card card--purple"><h3>Healing spaces</h3><p>Collective care for members and the communities we work with. <a href="#healing" style="color:var(--white);font-weight:600">See above</a>.</p></div>
       </div>
     </div>
   </div>
@@ -453,21 +457,30 @@ f'''
       <button class="filter" data-filter="all" aria-pressed="true">All</button>
       <button class="filter" data-filter="research" aria-pressed="false">Research</button>
       <button class="filter" data-filter="policy" aria-pressed="false">Policy</button>
+      <button class="filter" data-filter="charter" aria-pressed="false">Charter</button>
       <button class="filter" data-filter="toolkit" aria-pressed="false">Toolkits</button>
     </div>
     <div style="border-top:2px solid var(--black)">
     {res("research", "tag--red", "Research", "GBV response and the wellbeing of feminist activists",
          "Member-led research on the mental health impact of GBV work and the support activists need.")}
-    {res("policy", "tag--purple", "Policy", "Policy review and draft: the ILO and Rwanda's GBV law",
-         "Our review and proposals from the Turi Kumwe project, funded by GIZ.")}
+    {res("policy", "tag--purple", "Position paper", "Reforming Law N°59/2008 on preventing and punishing gender-based violence",
+         "Our position on the proposed draft bill. Turi Kumwe project, with GIZ.", "files/Rwafem-Position-Paper-GBV-Law-Reform.pdf", "Download PDF")}
+    {res("policy", "tag--purple", "Policy brief", "Revising the guidelines for community reintegration of GBV victims in Rwanda",
+         "Policy brief, 2026. Turi Kumwe project, with GIZ.", "files/Rwafem-Policy-Brief-GBV-Reintegration-Guidelines-2026.pdf", "Download PDF")}
+    {res("policy", "tag--purple", "Policy brief", "Implementing ILO Convention 190 on violence and harassment in the world of work",
+         "Analysis of Rwanda's compliance and recommendations. Turi Kumwe project, with GIZ.", "files/Rwafem-Policy-Brief-ILO-C190.pdf", "Download PDF")}
     {res("policy", "tag--purple", "Policy", "Feminist Policy Talks 2026: key takeaways",
          "Summary of discussions and recommendations from this year's talks.")}
     {res("toolkit", "tag--green", "Toolkit", "Healing spaces framework",
          "How we design trauma-informed, feminist collective care sessions.")}
-    {res("policy", "tag--purple", "Charter", "Rwafem Charter of Feminist Principles",
-         "Our 12 principles, rooted in the Charter of Feminist Principles for African Feminists.", "about.html#charter", "Read")}
+    {res("charter", "tag--yellow", "Charter", "Charter of Feminist Principles for African Feminists: Kinyarwanda",
+         "Ihuriro Nyafurika: the Charter in Kinyarwanda.", "files/African-Feminist-Charter-Kinyarwanda.pdf", "Download PDF")}
+    {res("charter", "tag--yellow", "Charter", "Charter of Feminist Principles for African Feminists: English",
+         "The Charter that guides our 12 principles.", "files/African-Feminist-Charter-English.pdf", "Download PDF")}
+    {res("charter", "tag--yellow", "Charter", "Charte des principes féministes pour les féministes d'Afrique: French",
+         "La Charte en français.", "files/African-Feminist-Charter-French.pdf", "Download PDF")}
     {res("toolkit", "tag--green", "Membership", "Membership application forms",
-         "Form 1 for individuals and Form 2 for organisations.", "join.html#apply", "Apply")}
+         "The individual membership application form.", "join.html#apply", "Apply")}
     </div>
   </div>
 </section>
@@ -494,7 +507,7 @@ page("join.html", "Join & Contact — Rwafem",
  "Become a Rwafem member, partner with us, or get in touch.",
 f'''
 {page_hero("Join &amp; contact", "Liberation is collective. Come build it with us.",
-  "Whether you organise with a collective, an organisation or on your own, Rwafem is your political home.")}
+  "Wherever you organise, Rwafem is your political home.")}
 
 <section class="section" style="padding-bottom:0">
   <div class="container">
@@ -506,11 +519,8 @@ f'''
   <div class="container">
     <span class="eyebrow">Membership</span>
     <h2>Who can join</h2>
-    <div class="grid grid-2" style="margin-top:2rem">
-      <article class="card card--yellow"><h3>Individual feminists</h3><p>Feminists in Rwanda working for equality and justice, in any field.</p></article>
-      <article class="card card--green"><h3>Organisations and enterprises</h3><p>Organisations and enterprises that share our values and principles.</p></article>
-    </div>
-    <h3 style="margin-top:3rem;font-size:2rem">As a member, you get</h3>
+    <p class="lead">Every woman who identifies as a feminist and works for equality and justice in Rwanda, in any field.</p>
+    <h3 style="margin-top:2rem;font-size:2rem">As a member, you get</h3>
     <ul style="columns:2;column-gap:3rem;padding-left:1.2rem">
       <li>Quarterly healing spaces</li>
       <li>A voice in collective advocacy</li>
@@ -526,13 +536,9 @@ f'''
   <div class="container">
     <span class="eyebrow">Apply</span>
     <h2>Membership application</h2>
-    <p class="lead">Membership is open to all women who identify as feminists in Rwanda, including the diaspora and non-Rwandans living in or connected to Rwanda. We have two forms.</p>
-    <div class="grid grid-2" style="margin-top:2rem">
-      <div class="card card--yellow"><span class="tag">Form 1</span><h3>Individual membership</h3><p>For a woman who identifies as a feminist and works on, or cares about, the issues of women and girls in all their diversity. Fill in the online form below.</p><a class="btn btn--ghost" href="files/Rwafem-membership-form-individual.pdf" style="align-self:flex-start;margin-top:auto">Read the form (PDF)</a></div>
-      <div class="card card--purple"><span class="tag tag--yellow">Form 2</span><h3>Organisation membership</h3><p>For feminist organisations working with women and girls in Rwanda. The head of the organisation must first be an approved individual member.</p><a class="btn btn--yellow" href="files/Rwafem-membership-form-organisation.pdf" style="align-self:flex-start;margin-top:auto">Download the form (PDF)</a></div>
-    </div>
+    <p class="lead">Membership is open to all women who identify as feminists in Rwanda, including the diaspora and non-Rwandans living in or connected to Rwanda. Apply with the form below.</p>
     <p style="margin-top:1.5rem">Questions about membership: <a href="mailto:membershiprwafem@gmail.com">membershiprwafem@gmail.com</a>. Annual membership fees start in 2027 and are paid only after your application is approved.</p>
-    <h3 style="margin-top:2.5rem;font-size:2rem">Form 1: apply as an individual</h3>
+    <h3 style="margin-top:2.5rem;font-size:2rem">Apply now</h3>
     <div class="gform">
       <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdOcRUlK8fF8xOzybFfVh9cRLkcHzjSvQpxN7TSMikhOicksg/viewform?embedded=true" title="Rwafem individual membership application form" loading="lazy">Loading the form…</iframe>
     </div>
@@ -586,12 +592,12 @@ page("gallery.html", "Gallery — Rwafem",
  "Photos from Rwafem's field work, healing spaces, campaigns and gatherings.",
 f'''
 {page_hero("Gallery", "From the field.",
-  "Our work, our gatherings, our movement: photos from Rwafem's programs and campaigns across Rwanda.")}
+  "Our work, our gatherings, our movement: photos from Rwafem's interventions and campaigns across Rwanda.")}
 
 <section class="section">
   <div class="container">
     <div class="gallery" id="gallery" aria-live="polite"></div>
-    <p class="gallery-empty" id="gallery-empty">Photos from our field work and programs are coming soon.</p>
+    <p class="gallery-empty" id="gallery-empty">Photos from our field work are coming soon.</p>
   </div>
 </section>
 <div class="lightbox" id="lightbox" hidden>
