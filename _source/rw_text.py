@@ -12,7 +12,7 @@ RW = {
 "Healing spaces, Turi Kumwe, Ntibisanzwe and Rwafem's campaigns for women's liberation in Rwanda.": "Ibiganiro by'isanamitima, Turi Kumwe, Ntibisanzwe n'ubukangurambaga bwa Rwafem bugamije ukwibohora kw'abagore mu Rwanda.",
 "Policy papers, the African Feminist Charter and membership forms from Rwafem.": "Inyandiko za politiki, Amahame y'Abafeminisiti b'Afurika n'ifishi y'ubunyamuryango bya Rwafem.",
 "Become a Rwafem member, partner with us, or get in touch.": "Ba umunyamuryango wa Rwafem, fatanya natwe, cyangwa utwandikire.",
-"Photos from Rwafem's field work, healing spaces, campaigns and gatherings.": "Amafoto y'ibikorwa bya Rwafem mu murima, ubukangurambaga n'amahuriro yacu.",
+"Photos from Rwafem's field work, healing spaces, campaigns and gatherings.": "Amafoto y'ibikorwa bya Rwafem, ubukangurambaga n'amahuriro yacu.",
 "How Rwafem takes and uses photos, protects members and rights holders, and handles personal data.": "Uko Rwafem ifata ikanakoresha amafoto, irinda abanyamuryango n'abo dukorana, ikanabungabunga amakuru bwite.",
 "Rwafem is a grassroots feminist collective holding space for rooted, collective and vocal organising toward women's liberation in Rwanda.": "Rwafem ni ihuriro ry'abafeminisiti rishinze imizi mu baturage, ritanga urubuga rwo kwishyira hamwe no kuvuga ku bwisanzure, tugana ku kwibohora kw'abagore mu Rwanda.",
 
@@ -255,13 +255,20 @@ RW = {
 "Send message": "Ohereza ubutumwa",
 
 # ---------- gallery
-"From the field.": "Mu murima.",
+"From the field.": "Mu bikorwa byacu.",
 "Our work, our gatherings, our movement: photos from Rwafem's interventions and campaigns across Rwanda.": "Ibikorwa byacu, amahuriro yacu, urugamba rwacu: amafoto y'ibikorwa n'ubukangurambaga bya Rwafem mu Rwanda hose.",
 "Photos from our field work are coming soon.": "Amafoto y'ibikorwa byacu araza vuba.",
 "All photos © Rwafem. Want to use one, or partner with us? Read": "Amafoto yose ni aya Rwafem ©. Urashaka gukoresha imwe, cyangwa gufatanya natwe? Soma",
 "how we use images and data": "uko dukoresha amafoto n'amakuru bwite",
 "and email": "maze wandikire",
 "Close": "Funga",
+
+"Listen to the Charter:": "Umva Amahame:",
+"Your browser cannot play this audio.": "Mudasobwa yawe ntishobora gukina iri jwi.",
+"Download the audio": "Kurura ijwi",
+"Charter of Feminist Principles for African Feminists: audio version": "Amahame y'Abafeminisiti b'Afurika: mu majwi",
+"Listen to the Charter read aloud (9 minutes).": "Umva Amahame asomwa mu ijwi (iminota 9).",
+"Download MP3": "Kurura MP3",
 
 # ---------- images & data
 "Our images and your data, with care.": "Amafoto yacu n'amakuru yawe, tubyitaho.",

@@ -393,3 +393,6 @@ h3 { letter-spacing: .01em; }
 /* Language switch (English / Kinyarwanda) */
 .lang-switch{font-weight:700;border:2px solid currentColor;border-radius:999px;padding:.35rem .85rem;white-space:nowrap}
 .lang-switch:hover{background:var(--yellow);color:var(--black)}
+
+/* Charter audio player */
+.charter-audio{display:block;width:100%;max-width:420px;margin-top:.75rem}
