@@ -263,11 +263,11 @@ RW = {
 "and email": "maze wandikire",
 "Close": "Funga",
 
-"Listen to the Charter:": "Umva Amahame:",
+"Listen to the Charter (English):": "Umva Amahame (mu Cyongereza):",
 "Your browser cannot play this audio.": "Mudasobwa yawe ntishobora gukina iri jwi.",
 "Download the audio": "Kurura ijwi",
-"Charter of Feminist Principles for African Feminists: audio version": "Amahame y'Abafeminisiti b'Afurika: mu majwi",
-"Listen to the Charter read aloud (9 minutes).": "Umva Amahame asomwa mu ijwi (iminota 9).",
+"Charter of Feminist Principles for African Feminists: English audio": "Amahame y'Abafeminisiti b'Afurika: amajwi mu Cyongereza",
+"Listen to the Charter read aloud in English (9 minutes).": "Umva Amahame asomwa mu Cyongereza (iminota 9).",
 "Download MP3": "Kurura MP3",
 
 # ---------- images & data

@@ -329,8 +329,8 @@ f'''
       <p class="lead">Rooted in the Charter of Feminist Principles for African Feminists. Every member signs them.</p>
       <p>Read the full African Feminist Charter:</p>
       <div class="btn-row" style="margin-top:.5rem"><a class="btn btn--primary" href="files/African-Feminist-Charter-Kinyarwanda.pdf">Kinyarwanda</a><a class="btn btn--ghost" href="files/African-Feminist-Charter-English.pdf">English</a><a class="btn btn--ghost" href="files/African-Feminist-Charter-French.pdf">Français</a></div>
-      <p style="margin-top:1.5rem;font-weight:600">Listen to the Charter:</p>
-      <audio class="charter-audio" controls preload="none" src="files/African-Feminist-Charter-Audio.mp3">Your browser cannot play this audio. <a href="files/African-Feminist-Charter-Audio.mp3">Download the audio</a>.</audio>
+      <p style="margin-top:1.5rem;font-weight:600">Listen to the Charter (English):</p>
+      <audio class="charter-audio" controls preload="none" src="files/African-Feminist-Charter-Audio-English.mp3">Your browser cannot play this audio. <a href="files/African-Feminist-Charter-Audio-English.mp3">Download the audio</a>.</audio>
       <p style="font-size:.9rem;margin-top:1rem">Also in Portuguese, Arabic, Kiswahili and Wolof from <a href="https://awdf.org/?p=7791" target="_blank" rel="noopener">AWDF</a>.</p>
     </div>
     <ul class="voice">
@@ -479,9 +479,9 @@ f'''
     {res("charter", "tag--yellow", "Charter", "Charte des principes féministes pour les féministes d'Afrique: French",
          "La Charte en français.", "files/African-Feminist-Charter-French.pdf", "Download PDF")}
     <div class="resource" data-type="charter">
-  <div><span class="tag tag--yellow">Charter</span><h3>Charter of Feminist Principles for African Feminists: audio version</h3><p>Listen to the Charter read aloud (9 minutes).</p>
-  <audio class="charter-audio" controls preload="none" src="files/African-Feminist-Charter-Audio.mp3"></audio></div>
-  <a class="btn btn--ghost" href="files/African-Feminist-Charter-Audio.mp3" download>Download MP3</a>
+  <div><span class="tag tag--yellow">Charter</span><h3>Charter of Feminist Principles for African Feminists: English audio</h3><p>Listen to the Charter read aloud in English (9 minutes).</p>
+  <audio class="charter-audio" controls preload="none" src="files/African-Feminist-Charter-Audio-English.mp3"></audio></div>
+  <a class="btn btn--ghost" href="files/African-Feminist-Charter-Audio-English.mp3" download>Download MP3</a>
 </div>
     {res("toolkit", "tag--green", "Membership", "Membership application form",
          "Apply to become a member of Rwafem.", "join.html#apply", "Apply")}
