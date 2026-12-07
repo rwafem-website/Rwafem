@@ -1,4 +1,5 @@
 // RWAFEM site scripts: mobile menu, resource filters, form handling.
+var RW = document.documentElement.lang === 'rw';
 (function () {
   // Mobile navigation
   var toggle = document.querySelector('.nav-toggle');
@@ -7,7 +8,7 @@
     toggle.addEventListener('click', function () {
       var open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? 'Close' : 'Menu';
+      toggle.textContent = open ? (RW ? 'Funga' : 'Close') : (RW ? 'Urutonde' : 'Menu');
     });
   }
 
@@ -34,18 +35,18 @@
         e.preventDefault();
         fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
           .then(function (r) {
-            status.textContent = r.ok ? form.getAttribute('data-success') : 'Something went wrong. Please email us instead.';
+            status.textContent = r.ok ? form.getAttribute('data-success') : (RW ? 'Hari ikitagenze neza. Mutwandikire kuri imeyili.' : 'Something went wrong. Please email us instead.');
             status.classList.add('show');
             if (r.ok) form.reset();
           })
           .catch(function () {
-            status.textContent = 'Something went wrong. Please email us instead.';
+            status.textContent = (RW ? 'Hari ikitagenze neza. Mutwandikire kuri imeyili.' : 'Something went wrong. Please email us instead.');
             status.classList.add('show');
           });
         return;
       }
       e.preventDefault();
-      status.textContent = 'Preview only: this form is not connected yet, so nothing was sent.';
+      status.textContent = (RW ? 'Iyi fishi ntirahuzwa, nta butumwa bwoherejwe.' : 'Preview only: this form is not connected yet, so nothing was sent.');
       status.classList.add('show');
     });
   });
@@ -61,11 +62,12 @@
   var btn = document.createElement('button');
   btn.className = 'listen-btn';
   btn.type = 'button';
-  btn.setAttribute('aria-label', 'Listen to this page');
-  btn.innerHTML = '<span aria-hidden="true">&#128266;</span> Listen';
+  btn.setAttribute('aria-label', RW ? 'Umva iyi paji' : 'Listen to this page');
+  var LISTEN = RW ? 'Umva' : 'Listen', STOP = RW ? 'Hagarika' : 'Stop';
+  btn.innerHTML = '<span aria-hidden="true">&#128266;</span> ' + LISTEN;
   document.body.appendChild(btn);
   var speaking = false;
-  function stop() { window.speechSynthesis.cancel(); speaking = false; btn.innerHTML = '<span aria-hidden="true">&#128266;</span> Listen'; }
+  function stop() { window.speechSynthesis.cancel(); speaking = false; btn.innerHTML = '<span aria-hidden="true">&#128266;</span> ' + LISTEN; }
   btn.addEventListener('click', function () {
     if (speaking) { stop(); return; }
     var main = document.querySelector('main');
@@ -80,7 +82,7 @@
       window.speechSynthesis.speak(u);
     });
     speaking = true;
-    btn.innerHTML = '<span aria-hidden="true">&#9632;</span> Stop';
+    btn.innerHTML = '<span aria-hidden="true">&#9632;</span> ' + STOP;
   });
   window.addEventListener('beforeunload', function () { window.speechSynthesis.cancel(); });
 })();

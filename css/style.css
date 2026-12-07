@@ -389,3 +389,7 @@ h3 { letter-spacing: .01em; }
 .pic img { transition: transform .5s ease; } .pic:hover img { transform: scale(1.02); }
 .gallery .gal-item:hover img { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .page-hero .tiles svg { animation: none; } }
+
+/* Language switch (English / Kinyarwanda) */
+.lang-switch{font-weight:700;border:2px solid currentColor;border-radius:999px;padding:.35rem .85rem;white-space:nowrap}
+.lang-switch:hover{background:var(--yellow);color:var(--black)}

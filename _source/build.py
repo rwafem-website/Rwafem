@@ -40,6 +40,7 @@ TILE_ROW = "".join(tile(n) for n in ["rooted", "collective", "vocal", "motion"])
 
 def header(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{n}</a></li>' for h, n in NAV)
+    items += '<li><a class="lang-switch" href="__LANGSWITCH__" lang="__ALTLANG__" hreflang="__ALTLANG__">__ALTNAME__</a></li>'
     items += f'<li><a class="btn btn--primary" href="join.html"{" aria-current=\"page\"" if active == "join.html" else ""}>Join Rwafem</a></li>'
     return f'''<header class="site-header">
   <nav class="nav container" aria-label="Main">
@@ -66,6 +67,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="programs.html">Interventions &amp; campaigns</a></li>
           <li><a href="resources.html">Resources</a></li>
           <li><a href="join.html">Join &amp; contact</a></li>
+          <li><a href="images-and-data.html">Images &amp; data</a></li>
         </ul>
       </div>
       <div>
@@ -74,7 +76,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="join.html#apply">Become a member</a></li>
           <li><a href="join.html#partner">Partner with us</a></li>
           <li><a href="programs.html#healing">Healing spaces</a></li>
-          <li><a href="resources.html">Read our research</a></li>
+          <li><a href="resources.html">Read our policy papers</a></li>
         </ul>
       </div>
       <div>
@@ -109,6 +111,8 @@ def page(fname, title, desc, body):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%237B3FE4'/%3E%3Cpath d='M26 74 L72 28 M38 28 H72 V62' fill='none' stroke='%231ED760' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="alternate" hreflang="en" href="https://rwandafeministforum.org/{fname}">
+<link rel="alternate" hreflang="rw" href="https://rwandafeministforum.org/rw/{fname}">
 </head>
 <body>
 {SYMBOLS}
@@ -120,6 +124,7 @@ def page(fname, title, desc, body):
 </body>
 </html>
 '''
+    html = html.replace("__LANGSWITCH__", "rw/" + fname).replace("__ALTLANG__", "rw").replace("__ALTNAME__", "Kinyarwanda")
     (OUT / fname).write_text(html, encoding="utf-8")
 
 def page_hero(eyebrow, title, lead):
@@ -133,12 +138,14 @@ def page_hero(eyebrow, title, lead):
 BAND = '<div class="band" aria-hidden="true"><div class="band-track">' + \
        "".join(f"<span>{w}</span>" for w in ["Rooted.", "Collective.", "Vocal.", "In Motion."] * 4) + "</div></div>"
 
+CREDIT = "Photo © Rwafem"
 def img(src, alt, caption=None, cls=""):
-    cap = f'<figcaption>{caption}</figcaption>' if caption else ""
+    text = f"{caption} · {CREDIT}" if caption and caption != CREDIT else CREDIT
+    cap = f'<figcaption>{text}</figcaption>'
     return f'<figure class="pic {cls}"><img src="images/{src}" alt="{alt}" loading="lazy">{cap}</figure>'
 
 GBV_ALT = "Staged photograph: a woman with a bandaged head, her mouth covered and her body held by many hands"
-GBV_CREDIT = "In frame: Joew Bbosa · Photo: Endless Visuals UG · SFX: DK Face Beat"
+GBV_CREDIT = CREDIT
 
 def photo(hint, cls=""):
     return f'<div class="photo {cls}"><span>{ph("Photo: " + hint)}</span></div>'
@@ -202,10 +209,10 @@ f'''
         <a class="more" href="programs.html#healing">Learn more &rarr;</a>
       </article>
       <article class="card card--yellow">
-        <span class="tag">Advocacy</span>
-        <h3>Feminist Policy Talks 2026</h3>
-        <p>Public dialogues that put feminist analysis at the centre of Rwanda's policy debates.</p>
-        <a class="more" href="programs.html#policy-talks">Learn more &rarr;</a>
+        <span class="tag">Knowledge</span>
+        <h3>Activist Wellbeing Research</h3>
+        <p>Member-led research on how responding to gender-based violence affects the wellbeing of feminist activists.</p>
+        <a class="more" href="programs.html#research">Learn more &rarr;</a>
       </article>
       <article class="card card--green">
         <span class="tag">Funded by GIZ</span>
@@ -255,7 +262,7 @@ f'''
         <div><span class="tag tag--purple">Policy</span><h3>Reforming Rwanda's GBV law: our position paper</h3><p>Plus policy briefs on ILO Convention 190 and GBV reintegration guidelines, from the Turi Kumwe project, funded by GIZ.</p></div>
       </div>
       <div class="resource" style="grid-template-columns:1fr">
-        <div><span class="tag tag--red">Research</span><h3>GBV response and the wellbeing of feminist activists</h3><p>Findings from Rwafem facilitation groups on the mental health cost of this work.</p></div>
+        <div><span class="tag tag--yellow">Charter</span><h3>The African Feminist Charter</h3><p>In Kinyarwanda, English and French.</p></div>
       </div>
     </div>
   </div>
@@ -377,7 +384,7 @@ def program(id_, tag, tagcls, cardcls, title, body, points):
 </article>'''
 
 page("programs.html", "Interventions & Campaigns — Rwafem",
- "Healing spaces, Feminist Policy Talks, Turi Kumwe and Rwafem's campaigns for women's liberation in Rwanda.",
+ "Healing spaces, Turi Kumwe, Ntibisanzwe and Rwafem's campaigns for women's liberation in Rwanda.",
 f'''
 {page_hero("Interventions &amp; campaigns", "Where care, voice and action meet.",
   "What we do is shaped with and by our members, so the movement stays strong, informed and well.")}
@@ -387,12 +394,9 @@ f'''
     {program("healing", "Collective care", "tag--green", "card--purple", "Quarterly Healing Spaces",
       "Members and the women we organise with gather in structured, trauma-informed spaces built on feminist principles. We rest, reflect and restore together, because burnout is not the price of activism. Run under Turi Kumwe, funded by GIZ.",
       ["Confidential and consent-based", "Referral pathways to further support", "For members and the communities we work with"])}
-    {program("policy-talks", "Advocacy", "", "card--yellow", "Feminist Policy Talks 2026",
-      "Public dialogues that bring feminist analysis to Rwanda's policy agenda, connecting activists, policymakers, researchers and young people.",
-      ["Dates announced on our socials", "Summaries shared in Resources", "Open to members and allies"])}
-    {program("research", "Knowledge", "tag--red", "", "Activist Wellbeing Research",
+    {program("research", "Knowledge", "tag--red", "card--yellow", "Activist Wellbeing Research",
       "Through member facilitation groups, we document how responding to gender-based violence affects the mental health and wellbeing of feminist activists, and what support we need.",
-      ["Participatory, member-led process", "Findings shape how we care for each other", "Read the paper in Resources"])}
+      ["Participatory, member-led process", "Findings shape how we care for each other"])}
   </div>
 </section>
 
@@ -446,41 +450,34 @@ def res(type_, tagcls, label, title, desc, link=None, linklabel="Download"):
 </div>'''
 
 page("resources.html", "Resources — Rwafem",
- "Research, explainers, policy summaries and toolkits from Rwafem.",
+ "Policy papers, the African Feminist Charter and membership forms from Rwafem.",
 f'''
 {page_hero("Resources", "Knowledge from the movement.",
-  "Research, explainers and toolkits made by and for feminists in Rwanda. Free to read, share and use.")}
+  "Policy papers and the African Feminist Charter, for feminists in Rwanda. Free to read, share and use.")}
 
 <section class="section">
   <div class="container">
     <div class="filters" role="group" aria-label="Filter resources">
       <button class="filter" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter" data-filter="research" aria-pressed="false">Research</button>
       <button class="filter" data-filter="policy" aria-pressed="false">Policy</button>
       <button class="filter" data-filter="charter" aria-pressed="false">Charter</button>
-      <button class="filter" data-filter="toolkit" aria-pressed="false">Toolkits</button>
+      <button class="filter" data-filter="toolkit" aria-pressed="false">Membership</button>
     </div>
     <div style="border-top:2px solid var(--black)">
-    {res("research", "tag--red", "Research", "GBV response and the wellbeing of feminist activists",
-         "Member-led research on the mental health impact of GBV work and the support activists need.")}
     {res("policy", "tag--purple", "Position paper", "Reforming Law N°59/2008 on preventing and punishing gender-based violence",
          "Our position on the proposed draft bill. Turi Kumwe project, with GIZ.", "files/Rwafem-Position-Paper-GBV-Law-Reform.pdf", "Download PDF")}
     {res("policy", "tag--purple", "Policy brief", "Revising the guidelines for community reintegration of GBV victims in Rwanda",
          "Policy brief, 2026. Turi Kumwe project, with GIZ.", "files/Rwafem-Policy-Brief-GBV-Reintegration-Guidelines-2026.pdf", "Download PDF")}
     {res("policy", "tag--purple", "Policy brief", "Implementing ILO Convention 190 on violence and harassment in the world of work",
          "Analysis of Rwanda's compliance and recommendations. Turi Kumwe project, with GIZ.", "files/Rwafem-Policy-Brief-ILO-C190.pdf", "Download PDF")}
-    {res("policy", "tag--purple", "Policy", "Feminist Policy Talks 2026: key takeaways",
-         "Summary of discussions and recommendations from this year's talks.")}
-    {res("toolkit", "tag--green", "Toolkit", "Healing spaces framework",
-         "How we design trauma-informed, feminist collective care sessions.")}
     {res("charter", "tag--yellow", "Charter", "Charter of Feminist Principles for African Feminists: Kinyarwanda",
          "Ihuriro Nyafurika: the Charter in Kinyarwanda.", "files/African-Feminist-Charter-Kinyarwanda.pdf", "Download PDF")}
     {res("charter", "tag--yellow", "Charter", "Charter of Feminist Principles for African Feminists: English",
          "The Charter that guides our 12 principles.", "files/African-Feminist-Charter-English.pdf", "Download PDF")}
     {res("charter", "tag--yellow", "Charter", "Charte des principes féministes pour les féministes d'Afrique: French",
          "La Charte en français.", "files/African-Feminist-Charter-French.pdf", "Download PDF")}
-    {res("toolkit", "tag--green", "Membership", "Membership application forms",
-         "The individual membership application form.", "join.html#apply", "Apply")}
+    {res("toolkit", "tag--green", "Membership", "Membership application form",
+         "Apply to become a member of Rwafem.", "join.html#apply", "Apply")}
     </div>
   </div>
 </section>
@@ -490,7 +487,7 @@ f'''
     <div>
       <span class="eyebrow">Newsletter</span>
       <h2>Get new resources first</h2>
-      <p class="lead">One email a month: new research, upcoming talks and calls to action.</p>
+      <p class="lead">One email a month: new resources, gatherings and calls to action.</p>
     </div>
     <form class="form" data-form data-success="Thank you! You're on the list." action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
       <div><label for="nl-email">Email address</label><input id="nl-email" name="email" type="email" required placeholder="you@example.com"></div>
@@ -524,7 +521,7 @@ f'''
     <ul style="columns:2;column-gap:3rem;padding-left:1.2rem">
       <li>Quarterly healing spaces</li>
       <li>A voice in collective advocacy</li>
-      <li>Invitations to Feminist Policy Talks</li>
+      <li>Invitations to our gatherings and campaigns</li>
       <li>Facilitation groups and peer learning</li>
       <li>A say in how the network is led</li>
       <li>Sisterhood: gatherings, home visits and support</li>
@@ -551,7 +548,7 @@ f'''
     <div>
       <span class="eyebrow">Partner &amp; support</span>
       <h2>Resource the movement</h2>
-      <p>We work with funders, institutions and allies who believe in feminist, movement-led change. Support our healing spaces, research or policy work.</p>
+      <p>We work with funders, institutions and allies who believe in feminist, movement-led change. Support our healing spaces, research or policy work. To use our photos or work with us, read <a href="images-and-data.html">how we use images and data</a>.</p>
       <div class="btn-row"><a class="btn btn--primary" href="#contact">Talk to us</a></div>
     </div>
     <div id="contact" style="scroll-margin-top:100px">
@@ -598,6 +595,7 @@ f'''
   <div class="container">
     <div class="gallery" id="gallery" aria-live="polite"></div>
     <p class="gallery-empty" id="gallery-empty">Photos from our field work are coming soon.</p>
+    <p style="margin-top:2rem;font-size:.92rem;color:var(--grey)">All photos © Rwafem. Want to use one, or partner with us? Read <a href="images-and-data.html">how we use images and data</a> and email <a href="mailto:rwandafem@gmail.com">rwandafem@gmail.com</a>.</p>
   </div>
 </section>
 <div class="lightbox" id="lightbox" hidden>
@@ -606,6 +604,57 @@ f'''
   <p class="lightbox-cap"></p>
 </div>
 <script src="js/gallery.js"></script>
+''')
+
+
+# ------------------------------------------------------------------ IMAGES & DATA
+page("images-and-data.html", "Images & Data — Rwafem",
+ "How Rwafem takes and uses photos, protects members and rights holders, and handles personal data.",
+f'''
+{page_hero("Images &amp; data", "Our images and your data, with care.",
+  "How we take and use photos, how we protect the people in them, and how we handle the information you share with us.")}
+
+<section class="section">
+  <div class="container grid grid-2">
+    <article class="card card--purple"><h3>Consent comes first</h3>
+      <ul style="padding-left:1.2rem;margin:0">
+        <li>We only photograph or film people who agree to it.</li>
+        <li>At our gatherings, tell us if you do not want to be photographed. We will respect it.</li>
+        <li>You can withdraw your consent at any time, and we will remove the image.</li>
+        <li>Members choose whether their name and photo appear on this website.</li>
+      </ul></article>
+    <article class="card card--yellow"><h3>How we take pictures</h3>
+      <ul style="padding-left:1.2rem;margin:0">
+        <li>We show women with dignity and power, never as objects of pity.</li>
+        <li>Our healing spaces are confidential. We do not photograph them.</li>
+        <li>When we tell stories of violence, we use staged images with consenting people, not survivors.</li>
+        <li>We do not show children's faces.</li>
+      </ul></article>
+    <article class="card card--green"><h3>Protecting members and rights holders</h3>
+      <ul style="padding-left:1.2rem;margin:0">
+        <li>We never publish the names, faces or locations of survivors.</li>
+        <li>We blur or crop images when someone could be put at risk.</li>
+        <li>Our public images carry the Rwafem logo, so they are harder to misuse.</li>
+      </ul></article>
+    <article class="card"><h3>Your personal data</h3>
+      <ul style="padding-left:1.2rem;margin:0">
+        <li>What you share in our forms is used only for membership and to contact you.</li>
+        <li>Only the committee responsible can see it. We never sell or share it.</li>
+        <li>You can ask to see, correct or delete your data at any time.</li>
+        <li>We follow Rwanda's law on the protection of personal data and privacy (Law N°058/2021).</li>
+      </ul></article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Want to use our images or work with us?</h2><p>All photos on this website are © Rwafem. To use one, or to partner with us, email us and tell us what you need and where it will appear. Credit it as "Photo: Rwafem".</p></div>
+      <a class="btn btn--yellow" href="mailto:{EMAIL}?subject=Image%20use%20or%20partnership">Email us</a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:.92rem;color:var(--grey)">To remove an image of you, or your data, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  </div>
+</section>
 ''')
 
 print("built", sorted(p.name for p in OUT.glob("*.html")))

@@ -25,3 +25,7 @@ Edit `images/members/members.txt`: one line per member, like `01 = Full Name | R
 
 ## Partner logos (About page)
 Upload logos to `images/partners/` with these exact names (PNG, ideally with a transparent or white background): afro-ark.png, giz.png, bold-women-rwanda.png, kvinna-till-kvinna.png, new-times.png, spectra.png. Until a logo is there, the partner's name shows instead.
+
+## Kinyarwanda version
+The Kinyarwanda pages live in `rw/`. They are made from the English pages by `_source/rw.py`,
+using the translations in `_source/rw_text.py`. To fix a Kinyarwanda word, edit `rw_text.py` and rebuild.
